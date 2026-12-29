@@ -4613,7 +4613,7 @@
       '<div class="review-text">' + (review.text || '').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</div>' +
       readMore +
       '<div class="reviewer-info">' +
-        '<div class="reviewer-avatar">' + initials + '</div>' +
+        '<div class="reviewer-avatar">' + initials.replace(/</g, '&lt;') + '</div>' +
         '<div class="reviewer-details">' +
           '<span class="reviewer-name">' + (review.author_name || 'Google User').replace(/</g, '&lt;') + '</span>' +
           '<span class="review-date">' + relTime + '</span>' +

@@ -155,7 +155,10 @@ json.dump(data, open(archive, "w"), indent=2, ensure_ascii=False)
 
 # inject into the widget(s)
 marker = "// __CACHED_REVIEWS_DATA__"
-replacement = f"{marker}\n  const CACHED_DATA = {json.dumps(data, indent=2, ensure_ascii=False)};"
+# The data stands inside a <script> block: "<" is written as \\u003c, so nothing in a review can end that block.
+# JavaScript reads it back as the same letter.
+cached = json.dumps(data, indent=2, ensure_ascii=False).replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+replacement = f"{marker}\n  const CACHED_DATA = {cached};"
 targets = [html_file, os.path.join(os.path.dirname(html_file), "google-reviews-widget-mobile.html")]
 for f in targets:
     if not os.path.exists(f):
